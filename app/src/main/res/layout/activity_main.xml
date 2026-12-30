@@ -10,6 +10,11 @@
         android:layout_height="match_parent"
         android:layout_gravity="center" />
 
+    <com.mydrone.app.TargetOverlayView
+        android:id="@+id/overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
     <LinearLayout
         android:id="@+id/center"
         android:layout_width="wrap_content"
@@ -127,6 +132,78 @@
         android:text="@string/compass_error"
         android:visibility="gone" />
 
+    <LinearLayout
+        android:id="@+id/follow_panel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="20dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/detect_people"
+                style="@style/Chip"
+                android:text="@string/detect_people" />
+
+            <TextView
+                android:id="@+id/detect_cars"
+                style="@style/Chip"
+                android:layout_marginStart="6dp"
+                android:text="@string/detect_cars" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/speeds"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/speed1"
+                style="@style/Chip"
+                android:text="@string/speed1" />
+
+            <TextView
+                android:id="@+id/speed2"
+                style="@style/Chip"
+                android:layout_marginStart="6dp"
+                android:text="@string/speed2" />
+
+            <TextView
+                android:id="@+id/speed3"
+                style="@style/Chip"
+                android:layout_marginStart="6dp"
+                android:text="@string/speed3" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/simulator"
+            style="@style/Chip"
+            android:layout_marginTop="8dp"
+            android:text="@string/simulator"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/stick_debug"
+            style="@style/Message"
+            android:layout_marginTop="8dp"
+            android:textSize="11sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/follow_banner"
+        style="@style/Message"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="104dp"
+        android:visibility="gone" />
+
     <TextView
         android:id="@+id/message"
         style="@style/Message"
@@ -152,6 +229,19 @@
         android:orientation="horizontal"
         android:showDividers="middle"
         android:divider="@drawable/gap">
+
+        <TextView
+            android:id="@+id/follow_start"
+            style="@style/Action"
+            android:backgroundTint="#059669"
+            android:text="@string/follow_start" />
+
+        <TextView
+            android:id="@+id/follow_stop"
+            style="@style/Action"
+            android:backgroundTint="#DC2626"
+            android:drawableStart="@drawable/ic_stop"
+            android:text="@string/follow_stop" />
 
         <TextView
             android:id="@+id/stop"

@@ -29,6 +29,7 @@ final class FlightControls {
     private final View confirmLanding;
     private FlightStatus status = FlightStatus.DISCONNECTED;
     private CardDialog dialog;
+    private Runnable beforeCommand = () -> { };
 
     FlightControls(Activity activity, MessagePill messages) {
         this.activity = activity;
@@ -55,6 +56,11 @@ final class FlightControls {
             }
         });
         update(status, null);
+    }
+
+    /** Para soltar el seguimiento antes de dar otra orden. */
+    void setBeforeCommand(Runnable action) {
+        beforeCommand = action;
     }
 
     void update(FlightStatus newStatus, Health health) {
@@ -164,6 +170,7 @@ final class FlightControls {
             messages.show(R.drawable.ic_warning_small, activity.getString(R.string.action_unavailable));
             return;
         }
+        beforeCommand.run();
         command.accept(controller, error -> main.post(() -> {
             if (error == null) {
                 messages.show(R.drawable.ic_check_small, activity.getString(R.string.command_sent));

@@ -1,12 +1,18 @@
 package com.mydrone.app;
 
 import android.os.Handler;
+import android.location.Location;
 import android.os.Looper;
+import android.os.SystemClock;
 
 import dji.common.flightcontroller.FlightControllerState;
 import dji.common.flightcontroller.FlightMode;
 import dji.common.flightcontroller.FlightWindWarning;
 import dji.common.flightcontroller.GPSSignalLevel;
+import dji.common.flightcontroller.LocationCoordinate3D;
+import dji.common.model.LocationCoordinate2D;
+import dji.sdk.battery.Battery;
+import dji.sdk.gimbal.Gimbal;
 import dji.keysdk.FlightControllerKey;
 import dji.keysdk.KeyManager;
 import dji.keysdk.callback.KeyListener;
@@ -40,6 +46,12 @@ final class Telemetry {
     private int windSpeed;
     private String windDirection;
     private FlightStatus flight = FlightStatus.DISCONNECTED;
+    private long flightAt;
+    private float homeDistance = Float.NaN;
+    private Battery battery;
+    private int batteryPercent = -1;
+    private Gimbal gimbal;
+    private float gimbalPitch = Float.NaN;
 
     private final KeyListener speedListener = (oldValue, newValue) -> main.post(() -> {
         windSpeed = newValue instanceof Number ? ((Number) newValue).intValue() : 0;
@@ -53,6 +65,54 @@ final class Telemetry {
 
     Telemetry(Listener listener) {
         this.listener = listener;
+    }
+
+    float height() {
+        return height;
+    }
+
+    FlightStatus flight() {
+        return flight;
+    }
+
+    boolean batteryLow() {
+        return batteryLow || batteryCritical;
+    }
+
+    /** -1 sin dato. */
+    int batteryPercent() {
+        return batteryPercent;
+    }
+
+    int controlSignal() {
+        return controlSignal;
+    }
+
+    String gps() {
+        return gps;
+    }
+
+    boolean compassError() {
+        return compassError;
+    }
+
+    String windLevel() {
+        return warning;
+    }
+
+    /** Grados; negativo hacia abajo. NaN sin dato. */
+    float gimbalPitch() {
+        return gimbalPitch;
+    }
+
+    /** Metros al punto de casa; NaN sin dato. */
+    float homeDistance() {
+        return homeDistance;
+    }
+
+    /** Milisegundos desde el último dato de vuelo. */
+    long flightAge() {
+        return flightAt == 0 ? Long.MAX_VALUE : SystemClock.elapsedRealtime() - flightAt;
     }
 
     void attach(Aircraft aircraft) {
@@ -78,6 +138,27 @@ final class Telemetry {
 
     /** El enlace puede aparecer después que el controlador de vuelo. */
     private void attachComponents(Aircraft aircraft) {
+        Battery newBattery = aircraft.getBattery();
+        if (newBattery != null && newBattery != battery) {
+            battery = newBattery;
+            newBattery.setStateCallback(state -> main.post(() -> {
+                if (battery == newBattery) {
+                    batteryPercent = state.getChargeRemainingInPercent();
+                }
+            }));
+        }
+        Gimbal newGimbal = aircraft.getGimbal();
+        if (newGimbal != null && newGimbal != gimbal) {
+            gimbal = newGimbal;
+            newGimbal.setStateCallback(state -> {
+                float pitch = state.getAttitudeInDegrees().getPitch();
+                main.post(() -> {
+                    if (gimbal == newGimbal) {
+                        gimbalPitch = pitch;
+                    }
+                });
+            });
+        }
         AirLink newLink = aircraft.getAirLink();
         if (newLink != null && newLink != airLink) {
             airLink = newLink;
@@ -95,6 +176,18 @@ final class Telemetry {
             airLink.setUplinkSignalQualityCallback(null);
             airLink = null;
         }
+        if (battery != null) {
+            battery.setStateCallback(null);
+            battery = null;
+        }
+        if (gimbal != null) {
+            gimbal.setStateCallback(null);
+            gimbal = null;
+        }
+        batteryPercent = -1;
+        gimbalPitch = Float.NaN;
+        homeDistance = Float.NaN;
+        flightAt = 0;
         controlSignal = Health.UNKNOWN;
         batteryLow = false;
         batteryCritical = false;
@@ -135,11 +228,24 @@ final class Telemetry {
         boolean low = state.isLowerThanBatteryWarningThreshold();
         boolean critical = state.isLowerThanSeriousBatteryWarningThreshold();
         GPSSignalLevel gpsLevel = state.getGPSSignalLevel();
+        float newHomeDistance = Float.NaN;
+        LocationCoordinate2D home = state.getHomeLocation();
+        LocationCoordinate3D position = state.getAircraftLocation();
+        if (state.isHomeLocationSet() && home != null && position != null
+                && !Double.isNaN(position.getLatitude()) && !Double.isNaN(home.getLatitude())) {
+            float[] meters = new float[1];
+            Location.distanceBetween(home.getLatitude(), home.getLongitude(),
+                    position.getLatitude(), position.getLongitude(), meters);
+            newHomeDistance = meters[0];
+        }
+        float distanceFromHome = newHomeDistance;
         main.post(() -> {
             if (source != controller) {
                 return;
             }
             height = newHeight;
+            flightAt = SystemClock.elapsedRealtime();
+            homeDistance = distanceFromHome;
             heading = newHeading;
             compassError = newError;
             warning = level == null ? null : level.name();

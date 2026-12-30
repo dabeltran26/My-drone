@@ -15,6 +15,7 @@ public class LiveVideoView extends TextureView implements TextureView.SurfaceTex
 
     private volatile DJICodecManager codec;
     private volatile long lastData;
+    private long lastFrame;
     private VideoFeeder.VideoFeed feed;
     private int videoWidth;
     private int videoHeight;
@@ -58,6 +59,11 @@ public class LiveVideoView extends TextureView implements TextureView.SurfaceTex
         return codec != null && lastData != 0
                 && SystemClock.elapsedRealtime() - lastData < FRAME_TIMEOUT_MS
                 && videoWidth > 0;
+    }
+
+    /** Milisegundos desde el último cuadro dibujado. */
+    long frameAge() {
+        return lastFrame == 0 ? Long.MAX_VALUE : SystemClock.elapsedRealtime() - lastFrame;
     }
 
     int videoWidth() {
@@ -129,5 +135,6 @@ public class LiveVideoView extends TextureView implements TextureView.SurfaceTex
 
     @Override
     public void onSurfaceTextureUpdated(SurfaceTexture surface) {
+        lastFrame = SystemClock.elapsedRealtime();
     }
 }

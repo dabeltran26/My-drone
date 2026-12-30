@@ -51,6 +51,7 @@ public class MainActivity extends AppCompatActivity {
     private final TutorialFlow tutorialFlow = new TutorialFlow();
     private TutorialView tutorial;
     private boolean wasFlying;
+    private FollowPanel follow;
 
     private final Runnable refreshVideo = new Runnable() {
         @Override
@@ -80,6 +81,8 @@ public class MainActivity extends AppCompatActivity {
         flightControls = new FlightControls(this, messages);
         tutorial = new TutorialView(this);
         telemetry = new Telemetry(this::showData);
+        follow = new FollowPanel(this, video, telemetry, messages);
+        flightControls.setBeforeCommand(follow::interrupt);
         connection = DroneConnection.get();
         requestPermissionsOrRegister();
         forwardUsbAttach(getIntent());
@@ -128,6 +131,24 @@ public class MainActivity extends AppCompatActivity {
         connection.setListener(this::refreshConnection);
         refreshConnection();
         main.post(refreshVideo);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        follow.resume();
+    }
+
+    @Override
+    protected void onPause() {
+        follow.pause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        follow.destroy();
+        super.onDestroy();
     }
 
     @Override
