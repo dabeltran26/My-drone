@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:pathData="M40 22C39.5437 18.9643 38.2238 16.124 36.1978 13.8178C34.1717 11.5116 31.5249 9.83698 28.5732 8.99364C25.6216 8.15031 22.4896 8.1739 19.551 9.06158C16.6124 9.94927 13.9911 11.6636 12 14L8 18M18 18H8V8M8 26C8.45625 29.0357 9.77615 31.876 11.8022 34.1822C13.8283 36.4884 16.4751 38.163 19.4268 39.0064C22.3784 39.8497 25.5104 39.8261 28.449 38.9384C31.3876 38.0507 34.0089 36.3364 36 34L40 30M30 30H40V40" android:strokeColor="#9CA3AF" android:strokeWidth="2"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

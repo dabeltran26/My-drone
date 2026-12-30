@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="420dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingHorizontal="28dp"
+    android:paddingVertical="22dp">
+
+    <ImageView
+        android:id="@+id/dialog_icon"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/bg_dot"
+        android:importantForAccessibility="no"
+        android:padding="11dp" />
+
+    <TextView
+        android:id="@+id/dialog_title"
+        style="@style/DialogText"
+        android:textColor="#0B1220"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/dialog_message"
+        style="@style/DialogText"
+        android:textColor="#4B5563"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/dialog_chip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_chip"
+        android:fontFamily="sans-serif-medium"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="6dp"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:paddingVertical="4dp">
+
+        <TextView
+            android:id="@+id/dialog_dismiss"
+            style="@style/DialogButton"
+            android:backgroundTint="#E5E7EB"
+            android:textColor="#0B1220" />
+
+        <TextView
+            android:id="@+id/dialog_accept"
+            style="@style/DialogButton"
+            android:layout_marginStart="10dp"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#111827">
+
+    <com.mydrone.app.LiveVideoView
+        android:id="@+id/video"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center" />
+
+    <LinearLayout
+        android:id="@+id/center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/center_icon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/center_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#D1D5DB"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/data_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/height_card"
+            style="@style/Card">
+
+            <TextView
+                android:id="@+id/height_label"
+                style="@style/CardLabel"
+                android:text="@string/label_height" />
+
+            <TextView
+                android:id="@+id/height"
+                style="@style/CardValue" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/compass_card"
+            style="@style/Card"
+            android:layout_marginStart="8dp">
+
+            <TextView
+                android:id="@+id/compass_label"
+                style="@style/CardLabel"
+                android:text="@string/label_compass" />
+
+            <TextView
+                android:id="@+id/compass"
+                style="@style/CardValue" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/data_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="20dp">
+
+        <LinearLayout
+            android:id="@+id/wind_card"
+            style="@style/Card">
+
+            <TextView
+                android:id="@+id/wind_label"
+                style="@style/CardLabel"
+                android:text="@string/label_wind" />
+
+            <TextView
+                android:id="@+id/wind"
+                style="@style/CardValue" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_status"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="9dp">
+
+        <View
+            android:id="@+id/status_dot"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_dot" />
+
+        <TextView
+            android:id="@+id/status_text"
+            style="@style/PillText" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/compass_error"
+        style="@style/Message"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="62dp"
+        android:drawableStart="@drawable/ic_warning_small"
+        android:text="@string/compass_error"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/message"
+        style="@style/Message"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="86dp"
+        android:visibility="gone" />
+
+    <ImageButton
+        android:id="@+id/photo"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="24dp"
+        android:background="@drawable/bg_photo"
+        android:contentDescription="@string/take_photo"
+        android:src="@drawable/ic_camera" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="20dp"
+        android:orientation="horizontal"
+        android:showDividers="middle"
+        android:divider="@drawable/gap">
+
+        <TextView
+            android:id="@+id/stop"
+            style="@style/Action"
+            android:backgroundTint="#DC2626"
+            android:drawableStart="@drawable/ic_stop"
+            android:text="@string/stop" />
+
+        <TextView
+            android:id="@+id/take_off"
+            style="@style/Action"
+            android:backgroundTint="#059669"
+            android:drawableStart="@drawable/ic_takeoff"
+            android:text="@string/take_off" />
+
+        <TextView
+            android:id="@+id/land"
+            style="@style/Action"
+            android:backgroundTint="#2563EB"
+            android:drawableStart="@drawable/ic_land"
+            android:text="@string/land" />
+
+        <TextView
+            android:id="@+id/go_home"
+            style="@style/Action"
+            android:backgroundTint="#D10B1220"
+            android:drawableStart="@drawable/ic_home"
+            android:text="@string/go_home" />
+
+        <TextView
+            android:id="@+id/confirm_landing"
+            style="@style/Action"
+            android:backgroundTint="#059669"
+            android:drawableStart="@drawable/ic_check"
+            android:text="@string/confirm_landing" />
+    </LinearLayout>
+
+    <include layout="@layout/view_tutorial" />
+</FrameLayout>

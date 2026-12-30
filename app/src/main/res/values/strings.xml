@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">My Drone</string>
+    <string name="take_photo">Tomar foto</string>
+    <string name="label_height">ALTURA</string>
+    <string name="label_wind">VIENTO</string>
+    <string name="label_compass">RUMBO</string>
+    <string name="no_value">sin dato</string>
+
+    <string name="status_permissions">Faltan permisos. Toca aquí para concederlos.</string>
+    <string name="status_registering">Registrando la app…</string>
+    <string name="status_register_failed">Error de registro: %1$s. Toca para reintentar.</string>
+    <string name="status_disconnected">Sin drone conectado</string>
+    <string name="status_only_rc">Solo el control conectado. Enciende el drone.</string>
+    <string name="status_connected">Conectado: %1$s</string>
+    <string name="center_permissions">Se necesitan permisos para continuar</string>
+    <string name="center_registering">Un momento</string>
+    <string name="center_register_failed">No se pudo registrar la app</string>
+    <string name="center_disconnected">Conecta el control al celular</string>
+    <string name="waiting_video">Esperando video del drone</string>
+
+    <string name="compass_error">Error de brújula: revisa la calibración</string>
+    <string name="photo_saved">Foto guardada en Pictures/MyDrone</string>
+    <string name="photo_failed">No se pudo guardar la foto</string>
+    <string name="command_sent">Orden enviada</string>
+    <string name="command_failed">El drone rechazó la orden: %1$s</string>
+    <string name="action_unavailable">Acción no disponible ahora</string>
+
+    <string name="take_off">Despegar</string>
+    <string name="land">Aterrizar</string>
+    <string name="go_home">Volver a casa</string>
+    <string name="stop">Detener</string>
+    <string name="confirm_landing">Confirmar aterrizaje</string>
+    <string name="cancel">Cancelar</string>
+    <string name="close">Cerrar</string>
+    <string name="keep_flying">Seguir volando</string>
+
+    <string name="take_off_title">¿Despegar?</string>
+    <string name="take_off_message">Los motores arrancarán y el drone subirá. Despeja la zona. Satélites: %1$d.</string>
+    <string name="home_set">Punto de casa fijado</string>
+    <string name="home_not_set">SIN punto de casa: no podrá volver solo</string>
+    <string name="go_home_title">¿Volver a casa?</string>
+    <string name="go_home_message">El drone volverá al punto de casa a unos %1$d m de altura. Revisa que no haya obstáculos.</string>
+    <string name="battery_low_title">Batería del drone baja</string>
+    <string name="battery_low_message">Te recomendamos regresar ahora.</string>
+    <string name="battery_critical_title">Batería del drone crítica</string>
+    <string name="battery_critical_message">Aterriza cuanto antes en un lugar seguro.</string>
+    <string name="control_weak_title">Señal débil del control</string>
+    <string name="control_weak_message">Acerca el drone y evita obstáculos entre él y el control.</string>
+    <string name="gps_weak_title">GPS débil</string>
+    <string name="gps_weak_message">El drone puede desplazarse y no mantener la posición. Mantenlo a la vista.</string>
+
+    <string name="tutorial_control">Control</string>
+    <string name="tutorial_drone">Drone</string>
+    <string name="tutorial_powered">Encendido</string>
+    <string name="tutorial_phone">Celular</string>
+    <string name="tutorial_drone_button">Botón (debajo del drone)</string>
+    <string name="tutorial_control_title">Enciende y conecta el control</string>
+    <string name="tutorial_control_1">Atornilla las palancas y despliega las antenas.</string>
+    <string name="tutorial_control_2">Pulsa una vez el botón de encendido y\nluego mantenlo pulsado 2 segundos.</string>
+    <string name="tutorial_control_3">Conecta el celular con el cable corto\ndel control (no el de carga).</string>
+    <string name="tutorial_control_4">Acepta el permiso USB en el celular.</string>
+    <string name="tutorial_drone_title">Enciende el drone</string>
+    <string name="tutorial_drone_1">Ponlo en el suelo y retira el protector\nde la cámara.</string>
+    <string name="tutorial_drone_2">Despliega primero los brazos delanteros\ny luego los traseros.</string>
+    <string name="tutorial_drone_3">Pulsa una vez el botón de abajo y luego\nmantenlo pulsado 2 segundos.</string>
+    <string name="tutorial_drone_4">Aléjate de las hélices.</string>
+    <string name="tutorial_searching">Buscando el control…</string>
+    <string name="tutorial_control_found">¡Control detectado!</string>
+    <string name="tutorial_control_next">Pasando a conectar el drone…</string>
+    <string name="tutorial_control_connected">Control conectado</string>
+    <string name="tutorial_ready">¡Todo listo!</string>
+    <string name="tutorial_opening">Abriendo la cámara…</string>
+</resources>
