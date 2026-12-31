@@ -64,25 +64,33 @@ public class FollowRulesTest {
     }
 
     @Test
-    public void lowHeightTurnsOnly() {
-        assertNull(start(s -> {
-            s.height = 1.2f;
-            s.targetDistance = Float.NaN;
+    public void carsNeedMoreHeightAndDistance() {
+        assertEquals(Block.HEIGHT, start(s -> {
+            s.profile = FollowProfile.CAR;
+            s.height = 2.5f;
         }));
-        assertNull(stop(s -> s.height = 1.2f));
-        assertEquals(Block.HEIGHT, stop(s -> {
-            s.height = 2;
-            s.advancing = true;
+        assertEquals(Block.TOO_CLOSE, start(s -> {
+            s.profile = FollowProfile.CAR;
+            s.targetDistance = 5;
         }));
+        assertNull(start(s -> s.targetDistance = 5));
+    }
+
+    @Test
+    public void startNeedsDistanceAndVisibleFeet() {
+        assertEquals(Block.TOO_CLOSE, start(s -> s.targetDistance = 3));
+        assertEquals(Block.FEET_HIDDEN, start(s -> s.targetCutOff = true));
+        assertNull(stop(s -> s.targetCutOff = true));
+        assertEquals(Block.HEIGHT, stop(s -> s.height = 1.4f));
+        assertNull(stop(s -> s.height = 1.6f));
     }
 
     @Test
     public void flightConditions() {
         assertEquals(Block.NOT_FLYING, start(s -> s.flying = false));
         assertEquals(Block.BUSY, stop(s -> s.busy = true));
-        assertNull(start(s -> s.height = 1.2f));
-        assertNull(start(s -> s.height = 60));
-        assertEquals(Block.HEIGHT, start(s -> s.height = 0));
+        assertEquals(Block.HEIGHT, start(s -> s.height = 1.9f));
+        assertNull(start(s -> s.height = 2));
         assertEquals(Block.GPS, start(s -> s.gps = "LEVEL_3"));
         assertNull(stop(s -> s.gps = "LEVEL_3"));
         assertEquals(Block.GPS, stop(s -> s.gps = "LEVEL_2"));

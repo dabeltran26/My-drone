@@ -13,10 +13,17 @@ final class FollowMath {
         final float bearing;
         /** Metros en horizontal; NaN si no se puede calcular. */
         final float distance;
+        /** Los pies quedan fuera de la imagen: está a esa distancia o más cerca. */
+        final boolean cutOff;
 
         Position(float bearing, float distance) {
+            this(bearing, distance, false);
+        }
+
+        Position(float bearing, float distance, boolean cutOff) {
             this.bearing = bearing;
             this.distance = distance;
+            this.cutOff = cutOff;
         }
     }
 
@@ -30,8 +37,8 @@ final class FollowMath {
         double flat = Math.hypot(forward, right);
         float bearing = (float) Math.toDegrees(Math.atan2(right, forward));
         // Con menos de 5 grados hacia abajo el cálculo no es fiable.
-        boolean usable = down > flat * Math.tan(Math.toRadians(5))
-                && target.bottom < CUT_OFF && height > 0;
-        return new Position(bearing, usable ? (float) (height * flat / down) : Float.NaN);
+        boolean usable = down > flat * Math.tan(Math.toRadians(5)) && height > 0;
+        return new Position(bearing, usable ? (float) (height * flat / down) : Float.NaN,
+                target.bottom >= CUT_OFF);
     }
 }

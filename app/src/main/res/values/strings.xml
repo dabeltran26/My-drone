@@ -83,7 +83,6 @@
     <string name="follow_stop">Terminar seguimiento</string>
     <string name="follow_ready">Listo para seguir</string>
     <string name="follow_needs">No se puede seguir: %1$s</string>
-    <string name="follow_active">Siguiendo · %1$s m (frena a %2$d m) · avance %3$d m/s · giro %4$d°/s</string>
     <string name="follow_stopped">Seguimiento terminado, drone quieto: %1$s</string>
     <string name="follow_ended">lo pediste</string>
     <string name="follow_background">saliste de la app</string>
@@ -102,12 +101,16 @@
     <string name="reason_gps">GPS débil</string>
     <string name="reason_compass">error de brújula</string>
     <string name="reason_wind">viento fuerte</string>
-    <string name="reason_height">el drone está por debajo del punto de despegue</string>
     <string name="reason_no_home">no hay punto de casa: espera GPS al aire libre y despega de nuevo</string>
     <string name="reason_no_position">el drone no tiene posición GPS</string>
     <string name="reason_too_far">estás a más de 50 m del punto de casa</string>
     <string name="reason_camera_angle">inclina la cámara hacia el objetivo, hacia abajo</string>
     <string name="reason_not_accepted">el drone no aceptó el control</string>
-    <string name="follow_ready_turning">Listo: solo girará (avanza desde 4 m de altura)</string>
-    <string name="follow_turning">Siguiendo solo con giro · %1$d°/s</string>
+    <string name="follow_active">%1$s · a %2$s m (mantiene %3$d m) · giro %4$d°/s</string>
+    <string name="moving_forward">Avanzando</string>
+    <string name="moving_back">Retrocediendo</string>
+    <string name="moving_none">Quieto</string>
+    <string name="reason_height">sube el drone: mínimo 2 m para personas y 3 m para carros</string>
+    <string name="reason_feet_hidden">no se ven los pies o las ruedas: aléjate o inclina la cámara</string>
+    <string name="reason_too_close">muy cerca: mínimo 4 m para personas y 6 m para carros</string>
 </resources>

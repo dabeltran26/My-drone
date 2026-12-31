@@ -2,8 +2,8 @@ package com.mydrone.app;
 
 /** Cuándo se puede iniciar el seguimiento y cuándo hay que cortarlo. */
 final class FollowRules {
-    /** Por debajo se puede seguir, pero solo girando: avanzar podría llevarlo contra la persona. */
-    static final float MIN_ADVANCE_HEIGHT = 4;
+    /** Cuánto puede bajar de la altura mínima antes de cortar. */
+    private static final float HEIGHT_SLACK = 0.5f;
     static final int MIN_BATTERY = 30;
     static final int MIN_SIGNAL = 50;
     static final float MAX_HOME_DISTANCE = 50;
@@ -12,7 +12,7 @@ final class FollowRules {
 
     enum Block {
         NOT_FLYING, BUSY, NO_TARGET, TARGET_LOST, VIDEO_LATE, STICKS_UNKNOWN, STICKS_MOVED,
-        BATTERY, SIGNAL, GPS, COMPASS, WIND, HEIGHT, NO_HOME, NO_POSITION, TOO_FAR, CAMERA_ANGLE, NOT_ACCEPTED
+        BATTERY, SIGNAL, GPS, COMPASS, WIND, HEIGHT, NO_HOME, NO_POSITION, TOO_FAR, CAMERA_ANGLE, FEET_HIDDEN, TOO_CLOSE, NOT_ACCEPTED
     }
 
     /** Lo que se sabe en este instante. */
@@ -23,8 +23,7 @@ final class FollowRules {
         boolean hasTarget;
         boolean targetLost;
         float height = Float.NaN;
-        /** El seguimiento en curso puede avanzar. */
-        boolean advancing;
+        FollowProfile profile = FollowProfile.PERSON;
         boolean batteryLow;
         int batteryPercent = -1;
         int controlSignal = -1;
@@ -39,10 +38,7 @@ final class FollowRules {
         boolean homeSet;
         float homeDistance = Float.NaN;
         float targetDistance = Float.NaN;
-    }
-
-    static boolean canAdvance(float height) {
-        return height >= MIN_ADVANCE_HEIGHT;
+        boolean targetCutOff;
     }
 
     /** null si se puede iniciar. */
@@ -60,13 +56,17 @@ final class FollowRules {
         if (!gpsAtLeast4(s.gps)) {
             return Block.GPS;
         }
-        // El drone no puede mantener una altura por debajo de donde despegó.
-        if (s.height <= 0) {
+        if (s.height < s.profile.minHeight) {
             return Block.HEIGHT;
         }
-        // La distancia solo hace falta para avanzar.
-        if (canAdvance(s.height) && !(s.targetDistance <= MAX_START_TARGET_DISTANCE)) {
+        if (!(s.targetDistance <= MAX_START_TARGET_DISTANCE)) {
             return Block.CAMERA_ANGLE;
+        }
+        if (s.targetCutOff) {
+            return Block.FEET_HIDDEN;
+        }
+        if (s.targetDistance < s.profile.minSeparation) {
+            return Block.TOO_CLOSE;
         }
         return null;
     }
@@ -86,8 +86,7 @@ final class FollowRules {
         if (new Health(false, false, s.gps, 0).gpsWeak() || s.gps == null) {
             return Block.GPS;
         }
-        // Si estaba avanzando y baja demasiado, se corta.
-        if (s.advancing && s.height < MIN_ADVANCE_HEIGHT - 1) {
+        if (s.height < s.profile.minHeight - HEIGHT_SLACK) {
             return Block.HEIGHT;
         }
         return null;

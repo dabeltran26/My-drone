@@ -24,8 +24,10 @@ public class FollowMathTest {
     }
 
     @Test
-    public void noDistanceAtTheHorizonOrWhenCutOff() {
+    public void noDistanceAtTheHorizonAndUpperBoundWhenCutOff() {
         assertTrue(Float.isNaN(FollowMath.locate(box(0.5f, 0.5f), 0, 10).distance));
-        assertTrue(Float.isNaN(FollowMath.locate(box(0.5f, 0.99f), -45, 10).distance));
+        FollowMath.Position cut = FollowMath.locate(box(0.5f, 0.99f), -45, 10);
+        assertTrue(cut.cutOff);
+        assertTrue(cut.distance < 10);
     }
 }

@@ -48,7 +48,6 @@ final class FollowPanel {
     private boolean running;
     private long detectionAt;
     private FollowController follower;
-    private boolean turnOnly;
     private String notice;
     private long noticeUntil;
 
@@ -152,13 +151,14 @@ final class FollowPanel {
                 FollowMath.Position position =
                         target != null && now - target.seenAt <= TARGET_FRESH_MS ? locate(target) : null;
                 float turn = follower.turn(position);
-                float forward = follower.forward(position);
+                float forward = follower.forward(position, TICK_MS / 1000f);
                 session.send(turn, forward);
-                banner(turnOnly ? activity.getString(R.string.follow_turning, Math.round(turn))
-                        : activity.getString(R.string.follow_active,
+                banner(activity.getString(R.string.follow_active,
+                        activity.getString(forward > 0 ? R.string.moving_forward
+                                : forward < 0 ? R.string.moving_back : R.string.moving_none),
                         position == null || Float.isNaN(position.distance)
                                 ? "?" : String.valueOf(Math.round(position.distance)),
-                        Math.round(follower.followDistance()), Math.round(forward), Math.round(turn)));
+                        Math.round(follower.followDistance()), Math.round(turn)));
             }
         }
         refresh(state, connected, now);
@@ -233,7 +233,7 @@ final class FollowPanel {
         s.hasTarget = target != null;
         s.targetLost = tracker.lost();
         s.height = telemetry.height();
-        s.advancing = session.active() && !turnOnly;
+        s.profile = mode == Mode.CARS ? FollowProfile.CAR : FollowProfile.PERSON;
         s.batteryLow = telemetry.batteryLow();
         s.batteryPercent = telemetry.batteryPercent();
         s.controlSignal = telemetry.controlSignal();
@@ -249,6 +249,7 @@ final class FollowPanel {
         s.homeDistance = telemetry.homeDistance();
         FollowMath.Position position = target == null ? null : locate(target);
         s.targetDistance = position == null ? Float.NaN : position.distance;
+        s.targetCutOff = position != null && position.cutOff;
         return s;
     }
 
@@ -260,10 +261,7 @@ final class FollowPanel {
                     activity.getString(R.string.follow_needs, reason(block)));
             return;
         }
-        turnOnly = !FollowRules.canAdvance(state.height);
-        // Con velocidad 0 nunca avanza.
-        follower = turnOnly ? new FollowController(0, FollowController.MIN_DISTANCE)
-                : new FollowController(speed, state.targetDistance);
+        follower = new FollowController(state.profile, speed, state.targetDistance);
         noticeUntil = 0;
         session.start(state.height, error -> {
             notice = activity.getString(R.string.command_failed, error);
@@ -310,8 +308,7 @@ final class FollowPanel {
         } else if (selected) {
             FollowRules.Block block = FollowRules.startBlock(state);
             activity.findViewById(R.id.follow_start).setAlpha(block == null ? 1f : 0.5f);
-            banner(block == null ? activity.getString(FollowRules.canAdvance(state.height)
-                    ? R.string.follow_ready : R.string.follow_ready_turning)
+            banner(block == null ? activity.getString(R.string.follow_ready)
                     : activity.getString(R.string.follow_needs, reason(block)));
         } else if (tracker.lost()) {
             banner(activity.getString(R.string.reason_target_lost));
